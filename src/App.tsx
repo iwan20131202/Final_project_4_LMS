@@ -1,7 +1,33 @@
 import { useState, useEffect } from 'react';
+import { createGlobalStyle } from 'styled-components';
 import HomePage from './pages/HomePage';
 import DashboardPage from './pages/DashboardPage';
 import ReportsPage from './pages/ReportsPage';
+
+const GlobalStyle = createGlobalStyle`
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: #ffffff;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+`;
 
 export interface UserData {
   email: string;
@@ -52,22 +78,25 @@ export function App() {
     return () => window.removeEventListener('storage', syncStorage);
   }, []);
 
-  if (!user) {
-    return <HomePage onLogin={handleLogin} />;
-  }
-
-  return isReportsOpen ? (
-    <ReportsPage
-      user={user}
-      onLogout={handleLogout}
-      onBack={() => setIsReportsOpen(false)}
-    />
-  ) : (
-    <DashboardPage
-      user={user}
-      onLogout={handleLogout}
-      onOpenReports={() => setIsReportsOpen(true)}
-    />
+  return (
+    <>
+      <GlobalStyle />
+      {!user ? (
+        <HomePage onLogin={handleLogin} />
+      ) : isReportsOpen ? (
+        <ReportsPage
+          user={user}
+          onLogout={handleLogout}
+          onBack={() => setIsReportsOpen(false)}
+        />
+      ) : (
+        <DashboardPage
+          user={user}
+          onLogout={handleLogout}
+          onOpenReports={() => setIsReportsOpen(true)}
+        />
+      )}
+    </>
   );
 }
 

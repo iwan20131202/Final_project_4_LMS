@@ -13,10 +13,10 @@ const formatDate = (isoDate: string) => {
 };
 
 export default function TransactionTable({
-  items,
+  items = [],
   onDeleteClick,
 }: TransactionTableProps) {
-  const emptyRows = Math.max(0, 7 - items.length);
+  const emptyRows = Math.max(0, 9 - items.length);
 
   return (
     <Wrapper>
@@ -68,9 +68,11 @@ export default function TransactionTable({
 }
 
 const Wrapper = styled.div`
+  width: 100%;
   border: 2px solid ${({ theme }) => theme.colors?.bgMain || '#f5f6fb'};
   border-radius: 16px 16px 0 0;
-  overflow-x: auto;
+  overflow: hidden;
+  background: ${({ theme }) => theme.colors?.bgWhite || '#ffffff'};
 `;
 
 const Table = styled.table`
@@ -80,6 +82,9 @@ const Table = styled.table`
   color: ${({ theme }) => theme.colors?.textSecondary || '#52555f'};
 
   thead {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
     background: ${({ theme }) => theme.colors?.bgMain || '#f5f6fb'};
     height: 38px;
     color: ${({ theme }) => theme.colors?.textPrimary || '#000000'};
@@ -87,11 +92,72 @@ const Table = styled.table`
     text-align: left;
   }
 
+  tbody {
+    display: block;
+    max-height: 360px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: ${({ theme }) => theme.colors?.bgMain || '#f5f6fb'};
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: ${({ theme }) => theme.colors?.accentOrange || '#ff751d'};
+      border-radius: 3px;
+    }
+  }
+
+  tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
   th,
   td {
-    padding: 0 18px;і
+    padding: 0 18px;
     height: 40px;
     border-bottom: 2px solid ${({ theme }) => theme.colors?.bgMain || '#f5f6fb'};
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  th:nth-child(1),
+  td:nth-child(1) {
+    width: 18%;
+  }
+
+  th:nth-child(2),
+  td:nth-child(2) {
+    width: 32%;
+  }
+
+  th:nth-child(3),
+  td:nth-child(3) {
+    width: 24%;
+  }
+
+  th:nth-child(4),
+  td:nth-child(4) {
+    width: 18%;
+    text-align: right;
+  }
+
+  th:nth-child(5),
+  td:nth-child(5) {
+    width: 8%;
+    text-align: center;
+    padding: 0 8px;
   }
 `;
 
@@ -105,6 +171,13 @@ const DeleteBtn = styled.button`
   border: none;
   cursor: pointer;
   padding: 4px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: ${({ theme }) => theme.colors?.bgMain || '#f5f6fb'};
+  }
 `;

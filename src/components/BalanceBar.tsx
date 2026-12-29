@@ -74,6 +74,8 @@ export default function BalanceBar({
 }
 
 const BarWrapper = styled.div`
+  position: relative;
+  z-index: 30;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -87,7 +89,6 @@ const BarWrapper = styled.div`
   }
 
   @media (min-width: 1024px) {
-    position: relative;
     justify-content: flex-end;
   }
 `;
@@ -215,7 +216,7 @@ const Tooltip = styled.div`
   background: linear-gradient(117.84deg, #1d346a 2.84%, #031634 67.28%);
   box-shadow: 0 10px 60px rgba(170, 178, 197, 0.2);
   color: #ffffff;
-  z-index: 10;
+  z-index: 200;
 
   &::before {
     content: '';
