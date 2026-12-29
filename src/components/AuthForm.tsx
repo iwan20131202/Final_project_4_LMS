@@ -62,13 +62,13 @@ const Label = styled.label`
   }
 `;
 
-const Input = styled.input`
+const Input = styled.input<{ $hasError?: boolean }>`
   display: block;
   width: 100%;
   height: 52px;
   margin-top: 10px;
   padding: 0 20px;
-  border: 1px solid transparent;
+  border: 1px solid ${({ $hasError }) => ($hasError ? '#e7192e' : 'transparent')};
   border-radius: 26px;
   outline: none;
   background-color: ${({ theme }) => theme.colors.bgInput};
@@ -81,12 +81,13 @@ const Input = styled.input`
   }
 
   &:focus {
-    border-color: ${({ theme }) => theme.colors.accentOrange};
+    border-color: ${({ theme, $hasError }) =>
+      $hasError ? '#e7192e' : theme.colors.accentOrange};
   }
 `;
 
 const ErrorText = styled.p`
-  margin: 12px 0 0;
+  margin: 12px 0 0 12px;
   font-size: 12px;
   color: #e7192e;
 `;
@@ -151,34 +152,30 @@ export const AuthForm = ({ onLogin }: AuthFormProps) => {
 
   const handleLogin = (e: FormEvent) => {
     e.preventDefault();
-    setError('');
-
     const normalizedEmail = email.trim().toLowerCase();
+
     if (!normalizedEmail || !password) {
       setError('Введіть електронну пошту та пароль');
       return;
     }
 
     const users = getUsers();
-    const existing = users.find((u) => u.email === normalizedEmail);
+    const validUser = users.find(
+      (u) => u.email === normalizedEmail && u.password === password
+    );
 
-    if (!existing) {
-      setError('Користувача не знайдено. Натисніть «Реєстрація»');
+    if (!validUser) {
+      setError('Невірна електронна пошта або пароль');
       return;
     }
 
-    if (existing.password !== password) {
-      setError('Невірний пароль');
-      return;
-    }
-
+    setError('');
     onLogin(normalizedEmail);
   };
 
   const handleRegister = () => {
-    setError('');
-
     const normalizedEmail = email.trim().toLowerCase();
+
     if (!normalizedEmail || !normalizedEmail.includes('@')) {
       setError('Введіть коректну електронну пошту');
       return;
@@ -193,10 +190,11 @@ export const AuthForm = ({ onLogin }: AuthFormProps) => {
     const exists = users.some((u) => u.email === normalizedEmail);
 
     if (exists) {
-      setError('Така пошта вже зареєстрована. Натисніть «Увійти»');
+      setError('Така електронна пошта вже зареєстрована');
       return;
     }
 
+    setError('');
     const updatedUsers = [...users, { email: normalizedEmail, password }];
     localStorage.setItem(USERS_KEY, JSON.stringify(updatedUsers));
     onLogin(normalizedEmail);
@@ -206,25 +204,37 @@ export const AuthForm = ({ onLogin }: AuthFormProps) => {
     <Card>
       <Text>Увійти за допомогою ел. пошти та паролю після реєстрації</Text>
 
-      <Form onSubmit={handleLogin}>
-        <Label htmlFor="email">Електронна пошта:</Label>
+      <Form onSubmit={handleLogin} noValidate>
+        <Label htmlFor="email">
+          {error && <span style={{ color: '#e7192e' }}>* </span>}
+          Електронна пошта:
+        </Label>
         <Input
           id="email"
           type="email"
           placeholder="your@email.com"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
+          $hasError={Boolean(error)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (error) setError('');
+          }}
         />
 
-        <Label htmlFor="password">Пароль:</Label>
+        <Label htmlFor="password">
+          {error && <span style={{ color: '#e7192e' }}>* </span>}
+          Пароль:
+        </Label>
         <Input
           id="password"
           type="password"
           placeholder="Пароль"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
+          $hasError={Boolean(error)}
+          onChange={(e) => {
+            setPassword(e.target.value);
+            if (error) setError('');
+          }}
         />
 
         {error && <ErrorText>{error}</ErrorText>}

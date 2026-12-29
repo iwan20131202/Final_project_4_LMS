@@ -78,7 +78,11 @@ const Wrapper = styled.div`
 const Table = styled.table`
   width: 100%;
   border-collapse: collapse;
+  font-family: inherit;
+  font-weight: 400;
   font-size: 12px;
+  line-height: 1.17;
+  letter-spacing: 0.04em;
   color: ${({ theme }) => theme.colors?.textSecondary || '#52555f'};
 
   thead {
@@ -89,6 +93,8 @@ const Table = styled.table`
     height: 38px;
     color: ${({ theme }) => theme.colors?.textPrimary || '#000000'};
     font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
     text-align: left;
   }
 
@@ -163,6 +169,7 @@ const Table = styled.table`
 
 const AmountCell = styled.td<{ $isExpense: boolean }>`
   font-weight: 700;
+  letter-spacing: 0.04em;
   color: ${({ $isExpense }) => ($isExpense ? '#E7192E' : '#407946')};
 `;
 

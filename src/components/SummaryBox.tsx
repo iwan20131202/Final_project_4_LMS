@@ -52,8 +52,12 @@ const Title = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+  font-family: inherit;
   font-weight: 700;
   font-size: 12px;
+  line-height: 1.17;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   color: ${({ theme }) => theme.colors?.textPrimary || '#000000'};
   border-bottom: 2px solid ${({ theme }) => theme.colors?.bgWhite || '#ffffff'};
 `;
@@ -70,7 +74,12 @@ const Item = styled.li`
   display: flex;
   align-items: center;
   justify-content: space-between;
+  font-family: inherit;
+  font-weight: 400;
   font-size: 12px;
+  line-height: 1.17;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: ${({ theme }) => theme.colors?.textSecondary || '#52555f'};
   border-bottom: 2px solid ${({ theme }) => theme.colors?.bgWhite || '#ffffff'};
 `;

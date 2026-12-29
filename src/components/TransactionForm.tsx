@@ -108,6 +108,8 @@ export default function TransactionForm({ type, onAdd }: TransactionFormProps) {
   };
 
   const categories = type === 'expense' ? EXPENSE_CATEGORIES : INCOME_CATEGORIES;
+  const descPlaceholder = type === 'expense' ? 'Опис товару' : 'Опис прибутку';
+  const catPlaceholder = type === 'expense' ? 'Категорія товару' : 'Категорія прибутку';
 
   return (
     <Form onSubmit={handleSubmit}>
@@ -125,7 +127,7 @@ export default function TransactionForm({ type, onAdd }: TransactionFormProps) {
       <InputsGroup>
         <DescInput
           type="text"
-          placeholder="Опис товару"
+          placeholder={descPlaceholder}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           required
@@ -137,7 +139,7 @@ export default function TransactionForm({ type, onAdd }: TransactionFormProps) {
             onClick={() => setIsDropdownOpen((prev) => !prev)}
             $hasValue={Boolean(category)}
           >
-            <span>{category || 'Категорія товару'}</span>
+            <span>{category || catPlaceholder}</span>
             <ChevronIcon $isOpen={isDropdownOpen} />
           </SelectTrigger>
 
@@ -200,8 +202,11 @@ const DateBox = styled.label`
   display: flex;
   align-items: center;
   gap: 8px;
-  font-weight: 700;
+  font-family: inherit;
+  font-weight: 900;
   font-size: 12px;
+  line-height: 1.17;
+  letter-spacing: 0.04em;
   color: ${({ theme }) => theme.colors?.textSecondary || '#52555f'};
   cursor: pointer;
 
@@ -213,12 +218,14 @@ const DateBox = styled.label`
     border: none;
     background: transparent;
     font-family: inherit;
-    font-weight: 700;
+    font-weight: 900;
     font-size: 12px;
+    line-height: 1.17;
+    letter-spacing: 0.04em;
     color: ${({ theme }) => theme.colors?.textSecondary || '#52555f'};
     outline: none;
     cursor: pointer;
-    width: 85px;
+    width: 88px;
 
     &::-webkit-calendar-picker-indicator {
       display: none;
@@ -250,7 +257,12 @@ const DescInput = styled.input`
   border: none;
   border-bottom: 2px solid ${({ theme }) => theme.colors?.bgMain || '#f5f6fb'};
   border-radius: 14px 14px 0 0;
+  font-family: inherit;
+  font-weight: 400;
   font-size: 12px;
+  line-height: 1.17;
+  letter-spacing: 0.02em;
+  color: ${({ theme }) => theme.colors?.textSecondary || '#52555f'};
   outline: none;
 
   &::placeholder {
@@ -285,7 +297,11 @@ const SelectTrigger = styled.button<{ $hasValue: boolean }>`
   display: flex;
   align-items: center;
   justify-content: space-between;
+  font-family: inherit;
+  font-weight: 400;
   font-size: 12px;
+  line-height: 1.17;
+  letter-spacing: 0.02em;
   color: ${({ $hasValue, theme }) =>
     $hasValue ? theme.colors?.textSecondary || '#52555f' : '#c7ccdc'};
   cursor: pointer;
@@ -308,7 +324,11 @@ const DropdownList = styled.ul`
 
 const DropdownItem = styled.li<{ $isSelected: boolean }>`
   padding: 10px 16px;
+  font-family: inherit;
+  font-weight: 400;
   font-size: 12px;
+  line-height: 1.17;
+  letter-spacing: 0.02em;
   color: ${({ $isSelected, theme }) =>
     $isSelected ? theme.colors?.textSecondary || '#52555f' : '#c7ccdc'};
   background: ${({ $isSelected, theme }) =>
@@ -337,8 +357,17 @@ const AmountBox = styled.div`
     width: 70px;
     border: none;
     text-align: right;
+    font-family: inherit;
+    font-weight: 400;
     font-size: 12px;
+    line-height: 1.17;
+    letter-spacing: 0.02em;
+    color: ${({ theme }) => theme.colors?.textSecondary || '#52555f'};
     outline: none;
+
+    &::placeholder {
+      color: #c7ccdc;
+    }
   }
 `;
 
@@ -355,8 +384,12 @@ const SubmitBtn = styled.button`
   border-radius: 16px;
   background: ${({ theme }) => theme.colors?.accentOrange || '#ff751d'};
   color: ${({ theme }) => theme.colors?.textWhite || '#ffffff'};
+  font-family: inherit;
   font-weight: 700;
   font-size: 12px;
+  line-height: 1.17;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   cursor: pointer;
 
   &:hover {
@@ -371,8 +404,12 @@ const ClearBtn = styled.button`
   border-radius: 16px;
   background: ${({ theme }) => theme.colors?.bgWhite || '#ffffff'};
   color: ${({ theme }) => theme.colors?.textSecondary || '#52555f'};
+  font-family: inherit;
   font-weight: 700;
   font-size: 12px;
+  line-height: 1.17;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   cursor: pointer;
 
   &:hover {

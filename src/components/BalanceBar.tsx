@@ -58,8 +58,8 @@ export default function BalanceBar({
 
             {!hasTransactions && balance === 0 && (
               <Tooltip>
-                <TooltipTitle>Привіт! Для початку роботи внеси поточний баланс свого рахунку!</TooltipTitle>
-                <TooltipText>Ти не можеш витрачати гроші, поки їх у тебе немає :)</TooltipText>
+                <TooltipTitle>Привіт! Для початку роботи внесіть свій поточний баланс рахунку!</TooltipTitle>
+                <TooltipText>Ви не можете витрачати гроші, поки їх у Вас немає :)</TooltipText>
               </Tooltip>
             )}
           </InputWrapper>
@@ -100,7 +100,10 @@ const ReportsBtn = styled.button`
   border: none;
   background: transparent;
   padding: 0;
+  font-family: inherit;
+  font-weight: 400;
   font-size: 12px;
+  line-height: 1.17;
   letter-spacing: 0.04em;
   color: rgba(82, 85, 95, 0.7);
   cursor: pointer;
@@ -139,6 +142,8 @@ const BalanceGroup = styled.div`
 const Label = styled.span`
   font-weight: 500;
   font-size: 12px;
+  line-height: 1.17;
+  letter-spacing: 0.02em;
   color: rgba(82, 85, 95, 0.7);
 `;
 
@@ -159,6 +164,8 @@ const InputWrapper = styled.div`
   border-radius: 22px 0 0 22px;
   font-weight: 700;
   font-size: 12px;
+  line-height: 1.17;
+  letter-spacing: 0.02em;
   color: #000000;
   padding: 0 12px;
 
@@ -174,8 +181,11 @@ const Input = styled.input`
   border: none;
   background: transparent;
   text-align: right;
+  font-family: inherit;
   font-weight: 700;
   font-size: 12px;
+  line-height: 1.17;
+  letter-spacing: 0.02em;
   color: #000000;
   outline: none;
 `;
@@ -187,8 +197,12 @@ const ConfirmButton = styled.button`
   border-left: none;
   border-radius: 0 22px 22px 0;
   background: transparent;
+  font-family: inherit;
+  font-weight: 400;
   font-size: 12px;
+  line-height: 1.17;
   letter-spacing: 0.02em;
+  text-transform: uppercase;
   color: rgba(82, 85, 95, 0.7);
   cursor: pointer;
   transition: all 0.2s ease;
@@ -237,13 +251,16 @@ const Tooltip = styled.div`
 const TooltipTitle = styled.p`
   margin: 0 0 12px;
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 1.43;
   font-weight: 400;
+  letter-spacing: 0;
 `;
 
 const TooltipText = styled.p`
   margin: 0;
   font-size: 12px;
-  line-height: 1.3;
+  line-height: 1.33;
+  font-weight: 400;
+  letter-spacing: 0;
   color: rgba(255, 255, 255, 0.85);
 `;

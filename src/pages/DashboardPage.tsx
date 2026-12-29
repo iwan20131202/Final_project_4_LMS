@@ -115,10 +115,63 @@ export default function DashboardPage({ user, onLogout, onOpenReports }: Dashboa
   );
 }
 
-const Wrapper = styled.div`min-height: 100vh; background: ${({ theme }) => theme.colors.bgWhite}; position: relative;`;
-const BgShape = styled.div`position: absolute; top: 56px; inset-inline: 0; height: 526px; background: ${({ theme }) => theme.colors.bgMain}; border-bottom-left-radius: 110px;`;
-const Container = styled.div`position: relative; z-index: 1; max-width: 1098px; margin: 0 auto; padding: 32px 16px 60px;`;
-const Tabs = styled.div`display: flex;`;
-const Tab = styled.button<{ $active: boolean }>`width: 138px; height: 40px; border: none; border-radius: 20px 20px 0 0; font-weight: 700; font-size: 12px; cursor: pointer; background: ${({ theme, $active }) => ($active ? theme.colors.bgWhite : '#FAFBFD')}; color: ${({ theme, $active }) => ($active ? theme.colors.accentOrange : theme.colors.textPrimary)};`;
-const Card = styled.div`background: ${({ theme }) => theme.colors.bgWhite}; border-radius: 0 30px 30px 30px; box-shadow: 0 10px 60px rgba(170, 178, 197, 0.2); padding: 32px;`;
-const Grid = styled.div`display: grid; grid-template-columns: 1fr; gap: 32px; @media (min-width: 1024px) { grid-template-columns: 1fr 213px; align-items: start; }`;
+const Wrapper = styled.div`
+  min-height: 100vh;
+  background: ${({ theme }) => theme.colors.bgWhite};
+  position: relative;
+`;
+
+const BgShape = styled.div`
+  position: absolute;
+  top: 56px;
+  inset-inline: 0;
+  height: 526px;
+  background: ${({ theme }) => theme.colors.bgMain};
+  border-bottom-left-radius: 110px;
+`;
+
+const Container = styled.div`
+  position: relative;
+  z-index: 1;
+  max-width: 1098px;
+  margin: 0 auto;
+  padding: 32px 16px 60px;
+`;
+
+const Tabs = styled.div`
+  display: flex;
+`;
+
+const Tab = styled.button<{ $active: boolean }>`
+  width: 138px;
+  height: 40px;
+  border: none;
+  border-radius: 20px 20px 0 0;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.17;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: ${({ theme, $active }) => ($active ? theme.colors.bgWhite : '#FAFBFD')};
+  color: ${({ theme, $active }) => ($active ? theme.colors.accentOrange : theme.colors.textPrimary)};
+`;
+
+const Card = styled.div`
+  background: ${({ theme }) => theme.colors.bgWhite};
+  border-radius: 0 30px 30px 30px;
+  box-shadow: 0 10px 60px rgba(170, 178, 197, 0.2);
+  padding: 32px;
+`;
+
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1fr 213px;
+    align-items: start;
+  }
+`;
